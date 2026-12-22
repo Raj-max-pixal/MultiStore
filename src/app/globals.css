@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme inline {
+  --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
+  --color-ink: var(--ink); --color-mute: var(--mute); --color-brand: var(--brand); --color-on-brand: var(--on-brand);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+}
+:root { --bg:#f6f5f1; --card:#fff; --line:#e3e0d8; --ink:#17181c; --mute:#62656f; --brand:#3d35d6; --on-brand:#fff; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101116; --card:#191b22; --line:#2b2e38; --ink:#eeeef2; --mute:#9da1ae; --brand:#9b95ff; --on-brand:#12121a; } }
+body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1,h2 { font-family: var(--font-display); letter-spacing: -0.015em; }
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-on-brand transition hover:opacity-90 disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium transition hover:border-brand; }
+  .input { @apply w-full rounded-xl border border-line bg-card px-3 py-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .panel { @apply rounded-2xl border border-line bg-card p-4 sm:p-6; }
+  .chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-mute; }
+}
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
