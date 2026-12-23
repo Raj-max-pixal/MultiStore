@@ -41,9 +41,10 @@ async function addMedia(db, userId) {
     const file = (name) => new URL(`./media/${p.slug}/${name}`, import.meta.url);
     const add = async (name, as = name) => { images++; return upload(db, userId, `${p.slug}-${as}`, readFileSync(file(name)), "image/jpeg"); };
     try {
-      // Replace icons this script set earlier with the Multimax family ones; never one uploaded by hand.
-      const ours = !p.icon_id || [`${p.slug}-logo`, `${p.slug}-icon.jpg`].includes(p.icon_file);
-      if (ours && existsSync(file("icon.jpg"))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add("icon.jpg", "brand.jpg")]);
+      // icon2.jpg is a redrawn icon: it replaces only our own generated one, never a project's logo or a hand upload.
+      const next = existsSync(file("icon2.jpg")) ? "icon2.jpg" : "icon.jpg";
+      const stale = next === "icon2.jpg" && [`${p.slug}-icon.jpg`, `${p.slug}-brand.jpg`].includes(p.icon_file);
+      if ((!p.icon_id || stale) && existsSync(file(next))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add(next)]);
       if (!p.has_shots) {
         for (let i = 1; existsSync(file(`${i}.jpg`)); i++) {
           const id = await add(`${i}.jpg`);
