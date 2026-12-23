@@ -1,3 +1,4 @@
+import { Glyph, Stars } from "@/components/icons";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -54,15 +55,15 @@ export default async function Product({ params, searchParams }: Props) {
   return (
     <article>
       {published === "pending" && <p role="status" className="panel mb-4 border-brand">Submitted! It goes public after a moderator approves it.</p>}
-      {published === "approved" && <p role="status" className="panel mb-4 border-brand">Your product is live. 🚀</p>}
+      {published === "approved" && <p role="status" className="panel mb-4 border-brand"><Glyph name="check" /> Your product is live.</p>}
       {!live && <p className="panel mb-4">Status: <b>{p.status}</b>. Only you and moderators can see this page.{p.moderation_note && ` Note: ${p.moderation_note}`}</p>}
       <header className="flex gap-4">
         <Icon id={p.icon_id} name={p.name} className="size-20 sm:size-28" />
         <div className="min-w-0">
           <h1 className="text-3xl break-words sm:text-4xl">{p.name}</h1>
           <p className="text-sm"><Link href={`/u/${p.handle}`} className="text-brand">{p.publisher}</Link> {p.verified && <Verified />} · {p.category_name}</p>
-          <p className="mt-1 text-sm text-mute">{stats.rating ? `★ ${stats.rating} (${reviews.length}) · ` : "No ratings yet · "}{stats.downloads} downloads · {stats.likes} likes</p>
-          <p className="mt-1">{p.verified ? <span className="chip">✔ Verified publisher</span> : <span className="chip">Unverified publisher — download with care</span>}</p>
+          <p className="mt-1 text-sm text-mute">{stats.rating ? <><Glyph name="star" filled /> {stats.rating} ({reviews.length}) · </> : "No ratings yet · "}{stats.downloads} downloads · {stats.likes} likes</p>
+          <p className="mt-1">{p.verified ? <span className="chip"><Glyph name="verified" /> Verified publisher</span> : <span className="chip">Unverified publisher — download with care</span>}</p>
         </div>
       </header>
       <p className="mt-4 text-lg">{p.summary}</p>
@@ -71,8 +72,8 @@ export default async function Product({ params, searchParams }: Props) {
         {p.website_url && <a className="btn" href={p.website_url} {...ext}>{p.category === "games" ? "Play" : "Visit Website"}</a>}
         {p.demo_url && <a className="btn-ghost" href={p.demo_url} {...ext}>Demo</a>}
         {p.video_url && <a className="btn-ghost" href={yt ? "#video" : p.video_url} {...(yt ? {} : ext)}>Watch Now</a>}
-        <form action={toggleLike}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.liked}>{mine?.liked ? "♥ Liked" : "♡ Like"}</button></form>
-        <form action={toggleBookmark}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.saved}>{mine?.saved ? "★ Saved" : "☆ Save"}</button></form>
+        <form action={toggleLike}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.liked}><Glyph name="heart" filled={!!mine?.liked} /> {mine?.liked ? "Liked" : "Like"}</button></form>
+        <form action={toggleBookmark}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.saved}><Glyph name="star" filled={!!mine?.saved} /> {mine?.saved ? "Saved" : "Save"}</button></form>
         <ShareButton title={p.name} />
         {owner && <Link href={`/edit/${p.id}`} className="btn-ghost">Edit</Link>}
       </div>
@@ -87,12 +88,12 @@ export default async function Product({ params, searchParams }: Props) {
 
           <section className="panel"><h2 className="mb-3 text-xl">Ratings and reviews</h2>
             {live && !owner && <ActionForm action={saveReview} submit="Post review" className="mb-4 space-y-2">{hidden}
-              <select name="rating" aria-label="Stars" className="input !w-auto" defaultValue={reviews.find((r) => r.user_id === me?.id)?.rating ?? 5}>{[5,4,3,2,1].map((n) => <option key={n} value={n}>{"★".repeat(n)}</option>)}</select>
+              <select name="rating" aria-label="Stars" className="input !w-auto" defaultValue={reviews.find((r) => r.user_id === me?.id)?.rating ?? 5}>{[5,4,3,2,1].map((n) => <option key={n} value={n}>{n} {n === 1 ? "star" : "stars"}</option>)}</select>
               <textarea name="body" aria-label="Review" maxLength={2000} rows={2} className="input" placeholder="What did you think?" defaultValue={reviews.find((r) => r.user_id === me?.id)?.body} />
             </ActionForm>}
             {!reviews.length && <p className="text-mute">No reviews yet.</p>}
             {reviews.map((r) => <div key={r.user_id} className="border-t border-line py-3">
-              <p className="text-sm font-semibold">{r.display_name} <span className="text-brand">{"★".repeat(r.rating)}</span></p>
+              <p className="text-sm font-semibold">{r.display_name} <span className="text-brand"><Stars n={r.rating} /></span></p>
               <p className="break-words whitespace-pre-wrap">{r.body}</p>
               {r.reply && <p className="mt-2 border-l-2 border-brand pl-3 text-sm"><b>{p.publisher}:</b> {r.reply}</p>}
               {owner && live && <form action={replyReview} className="mt-2 flex gap-2">{hidden}<input type="hidden" name="user" value={r.user_id} /><input name="reply" aria-label="Reply" maxLength={1000} defaultValue={r.reply} placeholder="Reply as publisher" className="input" /><button className="btn-ghost">Reply</button></form>}
@@ -120,7 +121,7 @@ export default async function Product({ params, searchParams }: Props) {
               {(v.sha256 || v.external_url) && <a className="text-brand" href={`/api/files/${v.id}`} {...(v.sha256 ? {} : ext)}>Get this version</a>}</div>)}
           </section>}
           <section className="panel"><p className="font-semibold"><Link href={`/u/${p.handle}`}>{p.publisher}</Link></p>
-            {!owner && <form action={toggleFollow} className="mt-2"><input type="hidden" name="publisher" value={p.owner_id} /><button className="btn-ghost">{mine?.following ? "Following ✓" : "Follow"}</button></form>}</section>
+            {!owner && <form action={toggleFollow} className="mt-2"><input type="hidden" name="publisher" value={p.owner_id} /><button className="btn-ghost">{mine?.following ? <><Glyph name="check" /> Following</> : "Follow"}</button></form>}</section>
           {live && !owner && <details className="panel"><summary className="cursor-pointer text-sm">Report this product</summary>
             <ActionForm action={reportProduct} submit="Send report" className="mt-3 space-y-2">{hidden}
               <select name="reason" aria-label="Reason" className="input"><option value="copyright">Copyright violation</option><option value="malware">Malware or unsafe</option><option value="spam">Spam or scam</option><option value="inappropriate">Inappropriate content</option><option value="other">Other</option></select>

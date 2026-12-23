@@ -1,4 +1,5 @@
 "use client";
+import { Glyph } from "@/components/icons";
 import { useState } from "react";
 
 export type Uploaded = { id: string; filename: string; size: number; sha256: string };
@@ -52,8 +53,8 @@ export function Upload({ name, label, kind, max = 1, initial = [], onBusy }:
       <div className="mt-2 flex flex-wrap gap-2">
         {items.map((it) => (
           <span key={it.id} className="flex items-center gap-2 rounded-xl border border-line p-1.5 text-sm">
-            {kind === "image" ? <img src={`/media/${it.id}`} alt="Uploaded" className="h-14 rounded-lg" /> : <span>📦 {it.filename}</span>}
-            <button type="button" aria-label="Remove" className="px-2 text-mute" onClick={() => setItems(items.filter((x) => x.id !== it.id))}>✕</button>
+            {kind === "image" ? <img src={`/media/${it.id}`} alt="Uploaded" className="h-14 rounded-lg" /> : <span><Glyph name="file" /> {it.filename}</span>}
+            <button type="button" aria-label="Remove" className="px-2 text-mute" onClick={() => setItems(items.filter((x) => x.id !== it.id))}><Glyph name="close" /></button>
             <input type="hidden" name={name} value={it.id} />
           </span>
         ))}

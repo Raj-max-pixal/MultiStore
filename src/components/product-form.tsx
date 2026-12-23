@@ -1,4 +1,5 @@
 "use client";
+import { Glyph } from "@/components/icons";
 import { startTransition, useActionState, useRef, useState } from "react";
 import { publishProduct, updateProduct } from "@/app/actions/products";
 import { Upload } from "./upload";
@@ -67,7 +68,7 @@ export function ProductForm({ categories, initial: v, developer, maxMb }: { cate
           {categories.map((c) => (
             <label key={c.slug} className="cursor-pointer rounded-xl border border-line p-3 has-checked:border-brand has-checked:bg-brand/10">
               <input type="radio" name="category" value={c.slug} defaultChecked={v?.category === c.slug} className="sr-only" />
-              <span aria-hidden className="mr-2">{c.icon}</span>{c.name}
+              <Glyph name={c.slug} className="mr-2 size-5 text-brand" />{c.name}
             </label>
           ))}
         </div>
@@ -119,7 +120,7 @@ export function ProductForm({ categories, initial: v, developer, maxMb }: { cate
           : <button key="send" type="submit" className="btn" disabled={busy || uploading > 0} onClick={(e) => {
               const box = form.current!.querySelector<HTMLInputElement>('[data-step="5"] input[type=checkbox]')!;
               if (!box.reportValidity()) e.preventDefault();
-            }}>{busy ? "Working…" : editing ? "Save changes" : "Publish for FREE 🚀"}</button>}
+            }}>{busy ? "Working…" : editing ? "Save changes" : "Publish for FREE"}</button>}
       </div>
     </form>
   );

@@ -61,7 +61,7 @@ export async function resolveReport(f: FormData) {
 }
 export async function addCategory(f: FormData) {
   const me = await requireAdmin();
-  const name = String(f.get("name")).trim().slice(0, 30), icon = String(f.get("icon")).trim().slice(0, 4) || "📦";
+  const name = String(f.get("name")).trim().slice(0, 30), icon = "";
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (slug.length < 2) return;
   await q("insert into categories (slug,name,icon) values ($1,$2,$3) on conflict do nothing", [slug, name, icon]);

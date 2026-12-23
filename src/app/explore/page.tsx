@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icons";
 import Link from "next/link";
 import { Empty, Grid } from "@/components/ui";
 import { cards, categories, SORTS } from "@/lib/queries";
@@ -36,8 +37,8 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
       </form>
       {items.length ? <Grid items={items.slice(0, 24)} /> : <Empty>No products match. Try fewer filters.</Empty>}
       <div className="mt-6 flex justify-center gap-3">
-        {page > 1 && <Link className="btn-ghost" href={href(page - 1)}>← Previous</Link>}
-        {items.length > 24 && <Link className="btn-ghost" href={href(page + 1)}>Next →</Link>}
+        {page > 1 && <Link className="btn-ghost" href={href(page - 1)}><Glyph name="left" /> Previous</Link>}
+        {items.length > 24 && <Link className="btn-ghost" href={href(page + 1)}>Next <Glyph name="right" /></Link>}
       </div>
     </>
   );

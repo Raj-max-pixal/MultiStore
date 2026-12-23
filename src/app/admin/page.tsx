@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icons";
 import Link from "next/link";
 import { one, q } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth";
@@ -56,11 +57,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       {u.role !== "admin" && (["verified", "suspended"] as const).map((flag) => <form key={flag} action={setUserFlag}>{hid("id", u.id)}{hid("flag", flag)}<button className="btn-ghost">{flag === "verified" ? (u.verified ? "Unverify" : "Verify") : (u.suspended ? "Unsuspend" : "Suspend")}</button></form>)}</div>)}</div>
 
     <h2 className={h2}>Featured products</h2>
-    <div className="panel">{!approved.length && <p className="text-mute">No approved products yet.</p>}{approved.map((p) => <form key={p.id} action={toggleFeatured} className="flex items-center justify-between gap-2 py-1">{hid("id", p.id)}<Link href={`/p/${p.slug}`}>{p.name}</Link><button className="btn-ghost">{p.featured ? "★ Featured" : "☆ Feature"}</button></form>)}</div>
+    <div className="panel">{!approved.length && <p className="text-mute">No approved products yet.</p>}{approved.map((p) => <form key={p.id} action={toggleFeatured} className="flex items-center justify-between gap-2 py-1">{hid("id", p.id)}<Link href={`/p/${p.slug}`}>{p.name}</Link><button className="btn-ghost"><Glyph name="star" filled={p.featured} /> {p.featured ? "Featured" : "Feature"}</button></form>)}</div>
 
     <h2 className={h2}>Categories</h2>
-    <div className="panel"><div className="flex flex-wrap gap-2">{cats.map((c) => <form key={c.slug} action={removeCategory} className="chip gap-1">{hid("slug", c.slug)}{c.icon} {c.name}<button aria-label={`Remove ${c.name}`} title="Only empty categories can be removed">✕</button></form>)}</div>
-      <form action={addCategory} className="mt-3 flex gap-2"><input name="icon" aria-label="Emoji" placeholder="🎵" maxLength={4} className="input !w-20" /><input name="name" required aria-label="Category name" placeholder="New category" maxLength={30} className="input" /><button className="btn">Add</button></form></div>
+    <div className="panel"><div className="flex flex-wrap gap-2">{cats.map((c) => <form key={c.slug} action={removeCategory} className="chip gap-1">{hid("slug", c.slug)}<Glyph name={c.slug} /> {c.name}<button aria-label={`Remove ${c.name}`} title="Only empty categories can be removed"><Glyph name="close" /></button></form>)}</div>
+      <form action={addCategory} className="mt-3 flex gap-2"><input name="name" required aria-label="Category name" placeholder="New category" maxLength={30} className="input" /><button className="btn">Add</button></form></div>
 
     <h2 className={h2}>Moderation log</h2>
     <div className="panel text-sm">{logs.map((l) => <p key={l.id}>{l.date} · @{l.handle} · {l.action} · {l.target}</p>)}</div>

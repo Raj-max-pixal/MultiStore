@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icons";
 import Link from "next/link";
 import { Empty, Section, Verified } from "@/components/ui";
 import { cards, categories, SORTS } from "@/lib/queries";
@@ -33,7 +34,7 @@ export default async function Home() {
         </div>
       </section>
       <section className="mt-8 grid grid-cols-5 gap-2 sm:grid-cols-10" aria-label="Browse categories">
-        {cats.map((c) => <Link key={c.slug} href={`/explore?category=${c.slug}`} className="rounded-2xl border border-line bg-card py-3 text-center text-xs hover:border-brand"><span aria-hidden className="block text-2xl">{c.icon}</span>{c.name}</Link>)}
+        {cats.map((c) => <Link key={c.slug} href={`/explore?category=${c.slug}`} className="flex flex-col items-center rounded-2xl border border-line bg-card py-3 text-center text-xs hover:border-brand"><Glyph name={c.slug} className="mb-1 size-7 text-brand" />{c.name}</Link>)}
       </section>
       {!recent.length && <div className="mt-10"><Empty>Nothing has been published yet. <Link href="/publish" className="text-brand underline">Be the first creator.</Link></Empty></div>}
       <Section title="Featured Products" items={featured} />

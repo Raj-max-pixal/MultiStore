@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icons";
 import { notFound } from "next/navigation";
 import { one } from "@/lib/db";
 import { currentUser } from "@/lib/auth";
@@ -21,7 +22,7 @@ export default async function Publisher({ params }: { params: Promise<{ handle: 
       {u.bio && <p className="mt-2 whitespace-pre-wrap">{u.bio}</p>}
       {u.website && safeUrl(u.website) && <a href={u.website} target="_blank" rel="noopener noreferrer nofollow ugc" className="text-brand">{u.website}</a>}
       <div className="mt-3 flex gap-2">
-        {me?.id !== u.id && <form action={toggleFollow}><input type="hidden" name="publisher" value={u.id} /><button className="btn">{following ? "Following ✓" : "Follow"}</button></form>}
+        {me?.id !== u.id && <form action={toggleFollow}><input type="hidden" name="publisher" value={u.id} /><button className="btn">{following ? <><Glyph name="check" /> Following</> : "Follow"}</button></form>}
         <ShareButton title={u.display_name} />
       </div>
     </header>

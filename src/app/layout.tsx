@@ -1,3 +1,4 @@
+import { Glyph } from "@/components/icons";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -17,7 +18,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const unread = me ? (await one<{ n: number }>("select count(*)::int n from notifications where user_id=$1 and not read", [me.id]))!.n : 0;
   const nav = [["/", "Home"], ["/explore", "Explore"], ["/explore?category=apps", "Apps"], ["/explore?category=games", "Games"],
     ["/explore?category=websites", "Websites"], ["/explore?category=books", "Books"], ["/explore?category=videos", "Videos"]];
-  const tabs = [["/", "⌂", "Home"], ["/explore", "⌕", "Explore"], ["/publish", "＋", "Publish"], ["/library", "♡", "Library"], [me ? "/settings" : "/login", "☺", me ? "You" : "Sign in"]];
+  const tabs = [["/", "home", "Home"], ["/explore", "search", "Explore"], ["/publish", "plus", "Publish"], ["/library", "heart", "Library"], [me ? "/settings" : "/login", "user", me ? "You" : "Sign in"]];
   return (
     <html lang="en">
       <body className="pb-20 md:pb-0">
@@ -27,7 +28,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
             <nav className="hidden gap-4 text-sm text-mute lg:flex">{nav.map(([h, l]) => <Link key={l} href={h} className="hover:text-ink">{l}</Link>)}</nav>
             <form action="/explore" role="search" className="ml-auto min-w-0 flex-1 md:max-w-56"><input name="q" aria-label="Search" placeholder="Search…" className="input !py-1.5" /></form>
             {me ? <>
-              <Link href="/notifications" className="relative" aria-label={`Notifications, ${unread} unread`}>🔔{unread > 0 && <span className="absolute -top-2 -right-2 rounded-full bg-brand px-1.5 text-[10px] font-bold text-on-brand">{unread > 99 ? "99+" : unread}</span>}</Link>
+              <Link href="/notifications" className="relative" aria-label={`Notifications, ${unread} unread`}><Glyph name="bell" className="size-6" />{unread > 0 && <span className="absolute -top-2 -right-2 rounded-full bg-brand px-1.5 text-[10px] font-bold text-on-brand">{unread > 99 ? "99+" : unread}</span>}</Link>
               <div className="hidden items-center gap-3 text-sm md:flex">
                 <Link href="/library">Library</Link><Link href="/dashboard">My products</Link>{me.role === "admin" && <Link href="/admin">Admin</Link>}<Link href="/settings">{me.handle}</Link>
               </div>
@@ -38,7 +39,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
         <footer className="mx-auto mt-16 max-w-6xl border-t border-line px-4 py-8 text-sm text-mute">Your Creations. Your Platform. Your World. · Publishing is free.</footer>
         <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
-          {tabs.map(([h, i, l]) => <Link key={l} href={h} className="flex flex-col items-center py-2 text-xs"><span aria-hidden className="text-xl leading-6">{i}</span>{l}</Link>)}
+          {tabs.map(([h, i, l]) => <Link key={l} href={h} className="flex flex-col items-center py-2 text-xs"><Glyph name={i} className="mb-0.5 size-6" />{l}</Link>)}
         </nav>
       </body>
     </html>

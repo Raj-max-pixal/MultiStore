@@ -49,7 +49,7 @@ export async function saveReview(_: State, f: FormData): Promise<State> {
   const r = await one<{ fresh: boolean }>(
     `insert into reviews (user_id,product_id,rating,body) values ($1,$2,$3,$4)
      on conflict (user_id,product_id) do update set rating=$3, body=$4 returning (xmax=0) fresh`, [me.id, p.id, rating, body]);
-  if (r!.fresh) await notify(p.owner_id, `${me.display_name} rated ${p.name} ${rating}★`, `/p/${p.slug}`);
+  if (r!.fresh) await notify(p.owner_id, `${me.display_name} rated ${p.name} ${rating} out of 5`, `/p/${p.slug}`);
   revalidatePath(`/p/${p.slug}`);
   return { ok: "Review saved." };
 }
