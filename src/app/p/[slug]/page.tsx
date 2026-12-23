@@ -45,7 +45,8 @@ export default async function Product({ params, searchParams }: Props) {
   ]);
   const latest = versions.find((v) => (v.status === "approved" || !live) && (v.sha256 || v.external_url));
   const yt = youtube(p.video_url);
-  const verb = p.category === "books" ? "Read / Download" : p.category === "games" && latest ? "Download game" : "Download";
+  const source = /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(latest?.external_url ?? "");
+  const verb = source ? "Source code" : p.category === "books" ? "Read / Download" : p.category === "games" && latest ? "Download game" : "Download";
   const hidden = <input type="hidden" name="product" value={p.id} />;
   const ext = { target: "_blank", rel: "noopener noreferrer nofollow ugc" };
   const { published } = await searchParams;
