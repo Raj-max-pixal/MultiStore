@@ -24,7 +24,10 @@ export default async function Root({ children }: { children: React.ReactNode }) 
       <body className="pb-20 md:pb-0">
         <header className="sticky top-0 z-10 border-b border-line bg-bg/90 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-            <Link href="/" className="font-display text-xl font-bold">Multi<span className="text-brand">Store</span></Link>
+            <Link href="/" className="flex items-center gap-2">
+              <img src="/brand/multistore.svg" alt="" className="h-9 w-8" />
+              <span className="leading-none"><span className="block text-lg font-bold">MultiStore</span><span className="block text-[10px] text-mute">by Multimax</span></span>
+            </Link>
             <nav className="hidden gap-4 text-sm text-mute lg:flex">{nav.map(([h, l]) => <Link key={l} href={h} className="hover:text-ink">{l}</Link>)}</nav>
             <form action="/explore" role="search" className="ml-auto min-w-0 flex-1 md:max-w-96"><input name="q" aria-label="Search" placeholder="Search…" className="input !rounded-full !bg-line/40 !py-1.5 !px-4" /></form>
             <Link href="/publish" aria-label="Publish your product" className="md:hidden"><Glyph name="plus" className="size-6" /></Link>
@@ -38,7 +41,10 @@ export default async function Root({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
-        <footer className="mx-auto mt-16 max-w-6xl border-t border-line px-4 py-8 text-sm text-mute">Your Creations. Your Platform. Your World. · Publishing is free.</footer>
+        <footer className="mx-auto mt-16 max-w-6xl border-t border-line px-4 py-8 text-sm text-mute">
+          <p className="flex items-center gap-3"><img src="/brand/multimax.svg" alt="" className="h-10 w-9" /><span><b className="block tracking-wide text-ink">MULTIMAX</b><span className="text-xs">BEYOND TECH. BEYOND LIMITS.</span></span></p>
+          <p className="mt-3">MultiStore is a Multimax product. Your Creations. Your Platform. Your World. Publishing is free.</p>
+        </footer>
         <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
           {tabs.map(([h, i, l]) => <Link key={l} href={h} className="flex flex-col items-center py-2 text-xs"><Glyph name={i} className="mb-0.5 size-6" />{l}</Link>)}
         </nav>

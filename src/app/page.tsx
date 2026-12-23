@@ -2,6 +2,7 @@ import { Glyph } from "@/components/icons";
 import Link from "next/link";
 import { Empty, Icon, kind, ProductCard, Section, Verified } from "@/components/ui";
 import { cards, categories, SORTS } from "@/lib/queries";
+import { MULTIMAX_APPS } from "@/lib/brand";
 import { currentUser } from "@/lib/auth";
 import { q } from "@/lib/db";
 
@@ -25,6 +26,7 @@ export default async function Home() {
       `select u.handle,u.display_name,u.verified,count(p.id)::int n,(select count(*)::int from follows f where f.publisher_id=u.id) followers
        from users u join products p on p.owner_id=u.id and p.status='approved' where not u.suspended group by u.id order by followers desc, n desc limit 8`),
   ]);
+  const family = await cards("p.slug = any($1)", [MULTIMAX_APPS], "array_position($1, p.slug)", 12);
   const chips = [["For you", "/", "home"], ...cats.filter((c) => c.slug !== "other").map((c) => [c.name, `/explore?category=${c.slug}`, c.slug])];
   const watch = videos.filter((v) => v.thumbnail_id);
   return (
@@ -38,6 +40,7 @@ export default async function Home() {
           <div className="min-w-0 flex-1"><p className="truncate font-medium">{p.name}</p><p className="truncate text-xs text-mute">{kind(p.category)} · {p.summary}</p></div>
           <span className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-on-brand">View</span></div>
       </Link>)}</section>}
+      <Section title="Made by Multimax" items={family} />
       <Section title="Recommended for you" items={forYou} />
       <Section title="Apps" href="/explore?category=apps" items={apps} />
       <Section title="Games" href="/explore?category=games" items={games} />

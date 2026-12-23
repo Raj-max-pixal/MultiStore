@@ -34,13 +34,16 @@ async function upload(db, userId, filename, bytes, type) {
 async function addMedia(db, userId) {
   const featured = ["maxie", "rebound", "greyveyard", "lumi", "firewatchai", "clearweather"];
   const rows = (await db.query(`select id,slug,category,icon_id,thumbnail_id,
-    exists(select 1 from product_media m where m.product_id=products.id) has_shots from products where owner_id=$1`, [userId])).rows;
+    exists(select 1 from product_media m where m.product_id=products.id) has_shots,
+    (select filename from uploads u where u.id=products.icon_id) icon_file from products where owner_id=$1`, [userId])).rows;
   let images = 0;
   for (const p of rows) {
     const file = (name) => new URL(`./media/${p.slug}/${name}`, import.meta.url);
-    const add = async (name) => { images++; return upload(db, userId, `${p.slug}-${name}`, readFileSync(file(name)), "image/jpeg"); };
+    const add = async (name, as = name) => { images++; return upload(db, userId, `${p.slug}-${as}`, readFileSync(file(name)), "image/jpeg"); };
     try {
-      if (!p.icon_id && existsSync(file("icon.jpg"))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add("icon.jpg")]);
+      // Replace icons this script set earlier with the Multimax family ones; never one uploaded by hand.
+      const ours = !p.icon_id || [`${p.slug}-logo`, `${p.slug}-icon.jpg`].includes(p.icon_file);
+      if (ours && existsSync(file("icon.jpg"))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add("icon.jpg", "brand.jpg")]);
       if (!p.has_shots) {
         for (let i = 1; existsSync(file(`${i}.jpg`)); i++) {
           const id = await add(`${i}.jpg`);

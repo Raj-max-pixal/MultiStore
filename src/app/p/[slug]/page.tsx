@@ -1,3 +1,4 @@
+import { MULTIMAX_APPS } from "@/lib/brand";
 import { Glyph, Stars } from "@/components/icons";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -63,6 +64,7 @@ export default async function Product({ params, searchParams }: Props) {
         <div className="min-w-0">
           <h1 className="text-2xl break-words sm:text-4xl">{p.name}</h1>
           <p className="font-medium"><Link href={`/u/${p.handle}`} className="text-brand">{p.publisher}</Link> {p.verified && <Verified />}</p>
+          {MULTIMAX_APPS.includes(p.slug) && <p className="flex items-center gap-1.5 text-sm font-medium"><img src="/brand/multimax.svg" alt="" className="h-4 w-4" /> A Multimax app</p>}
           <p className="text-xs text-mute">{p.verified ? "Verified publisher" : "Unverified publisher — download with care"}</p>
         </div>
       </header>
