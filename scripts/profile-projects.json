@@ -36,7 +36,8 @@
     "url": "https://github.com/Raj-max-pixal/Maxie/raw/main/website/downloads/maxie-android-test.apk"
    }
   ],
-  "logo": "https://github.com/Raj-max-pixal/Maxie/raw/main/assets/icon-512.png"
+  "logo": "https://github.com/Raj-max-pixal/Maxie/raw/main/assets/icon-512.png",
+  "video": "https://www.youtube.com/watch?v=G7vL_V50Bc0"
  },
  {
   "name": "MultiMax AI Hub",
@@ -124,7 +125,8 @@
     "version": "1.0.0",
     "url": "https://github.com/Raj-max-pixal/janvoice-ai"
    }
-  ]
+  ],
+  "video": "https://www.youtube.com/watch?v=XbbxHpRO0C4"
  },
  {
   "name": "EcoMind AI",
@@ -169,7 +171,8 @@
     "version": "1.0.0",
     "url": "https://github.com/Raj-max-pixal/studybuddy-ai-qwen"
    }
-  ]
+  ],
+  "video": "https://www.youtube.com/watch?v=Gw3P2bFuBoE"
  },
  {
   "name": "MultiMax AI Growth Studio",
@@ -185,7 +188,8 @@
     "version": "1.0.0",
     "url": "https://github.com/Raj-max-pixal/multimax-ai-growth-studio"
    }
-  ]
+  ],
+  "video": "https://www.youtube.com/watch?v=ye_i-oA8IGI"
  },
  {
   "name": "CareerForge AI",
@@ -251,7 +255,8 @@
     "url": "https://github.com/Raj-max-pixal/Rebound/raw/main/Rebound-v1.0.1.apk"
    }
   ],
-  "logo": "https://github.com/Raj-max-pixal/Rebound/raw/main/dist/rebound-logo.png"
+  "logo": "https://github.com/Raj-max-pixal/Rebound/raw/main/dist/rebound-logo.png",
+  "video": "https://www.youtube.com/watch?v=Irr2oSq-_bY"
  },
  {
   "name": "FirewatchAI",
@@ -387,6 +392,263 @@
    {
     "version": "1.0.0",
     "url": "https://github.com/Raj-max-pixal/multimax"
+   }
+  ]
+ },
+ {
+  "name": "Indiaverse",
+  "category": "games",
+  "repo": "https://github.com/Raj-max-pixal/Indiaverse",
+  "live": "https://rajasaranya.me/Indiaverse/",
+  "summary": "An open-world game set in India, with real places built from open map data. Plays in the browser; the first visit downloads about 85 MB.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Indiaverse"
+   }
+  ]
+ },
+ {
+  "name": "Namma Kumari",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Nanjil",
+  "live": "https://namma-kumari-web-2kf8.onrender.com/",
+  "summary": "A community platform for Kanyakumari district.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Nanjil"
+   }
+  ]
+ },
+ {
+  "name": "Clearweather",
+  "category": "websites",
+  "repo": "https://github.com/Raj-max-pixal/Cleanweather",
+  "live": "https://clearweather-maxmax.vercel.app/",
+  "summary": "A family guide for severe winter smog and urban air pollution.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Cleanweather"
+   }
+  ]
+ },
+ {
+  "name": "Multiflix",
+  "category": "websites",
+  "repo": "https://github.com/Raj-max-pixal/multiflix",
+  "live": "https://multiflix.netlify.app/",
+  "summary": "Browse movies by category and watch their YouTube trailers.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/multiflix"
+   }
+  ]
+ },
+ {
+  "name": "Tic Tac Toe",
+  "category": "games",
+  "repo": "https://github.com/Raj-max-pixal/TIC-TAC-TOE",
+  "live": "",
+  "summary": "A responsive, animated Tic Tac Toe game.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/TIC-TAC-TOE"
+   }
+  ]
+ },
+ {
+  "name": "CyberTrace AI",
+  "category": "software",
+  "repo": "https://github.com/Raj-max-pixal/CyberTrace-AI",
+  "live": "",
+  "summary": "Security event analysis that connects signals from logins, DNS, processes and networks.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/CyberTrace-AI"
+   }
+  ]
+ },
+ {
+  "name": "Cybernetic Horizon",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/cybernetic-horizon",
+  "live": "",
+  "summary": "A cyborg-themed Multimax brand showcase for phone, desktop and web.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/cybernetic-horizon"
+   }
+  ]
+ },
+ {
+  "name": "Night Shift Burndown Crew",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/night-shift-burndown-crew",
+  "live": "",
+  "summary": "AI agents that work through a code-quality issue backlog overnight.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/night-shift-burndown-crew"
+   }
+  ]
+ },
+ {
+  "name": "Taraazu",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/taraazu-agent",
+  "live": "",
+  "summary": "Two Torodo app development tasks, built with Expo.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/taraazu-agent"
+   }
+  ]
+ },
+ {
+  "name": "VoteMate AI",
+  "category": "education",
+  "repo": "https://github.com/Raj-max-pixal/votemate-ai",
+  "live": "",
+  "summary": "Learn how elections work and practise voting in a simulation.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/votemate-ai"
+   }
+  ]
+ },
+ {
+  "name": "Cybersecurity Fundamentals",
+  "category": "education",
+  "repo": "https://github.com/Raj-max-pixal/Cybersecurity-Fundamentals",
+  "live": "",
+  "summary": "An internship project covering the basics of cybersecurity and ethical hacking.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Cybersecurity-Fundamentals"
+   }
+  ]
+ },
+ {
+  "name": "Maxie demo video",
+  "category": "videos",
+  "repo": "",
+  "live": "",
+  "summary": "Demo video of Maxie.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [],
+  "video": "https://www.youtube.com/watch?v=G7vL_V50Bc0",
+  "logo": "https://i.ytimg.com/vi/G7vL_V50Bc0/hqdefault.jpg"
+ },
+ {
+  "name": "Rebound demo video",
+  "category": "videos",
+  "repo": "",
+  "live": "",
+  "summary": "Demo video of Rebound.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [],
+  "video": "https://www.youtube.com/watch?v=Irr2oSq-_bY",
+  "logo": "https://i.ytimg.com/vi/Irr2oSq-_bY/hqdefault.jpg"
+ },
+ {
+  "name": "JanVoice AI demo video",
+  "category": "videos",
+  "repo": "",
+  "live": "",
+  "summary": "Demo video of JanVoice AI.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [],
+  "video": "https://www.youtube.com/watch?v=XbbxHpRO0C4",
+  "logo": "https://i.ytimg.com/vi/XbbxHpRO0C4/hqdefault.jpg"
+ },
+ {
+  "name": "MultiMax AI Growth Studio demo video",
+  "category": "videos",
+  "repo": "",
+  "live": "",
+  "summary": "Demo video of MultiMax AI Growth Studio.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [],
+  "video": "https://www.youtube.com/watch?v=ye_i-oA8IGI",
+  "logo": "https://i.ytimg.com/vi/ye_i-oA8IGI/hqdefault.jpg"
+ },
+ {
+  "name": "StudyBuddy AI Queen demo video",
+  "category": "videos",
+  "repo": "",
+  "live": "",
+  "summary": "Demo video of StudyBuddy AI Queen.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [],
+  "video": "https://www.youtube.com/watch?v=Gw3P2bFuBoE",
+  "logo": "https://i.ytimg.com/vi/Gw3P2bFuBoE/hqdefault.jpg"
+ },
+ {
+  "name": "Rajasaranya Portfolio",
+  "category": "websites",
+  "repo": "https://github.com/Raj-max-pixal/Raj-max-pixal.github.io",
+  "live": "https://rajasaranya.me/",
+  "summary": "The portfolio site of Raja Saranya, software engineer and AI builder.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Raj-max-pixal.github.io"
    }
   ]
  }

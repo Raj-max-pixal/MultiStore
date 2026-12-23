@@ -41,6 +41,7 @@ async function run(db) {
         await db.query(`insert into product_versions (product_id,version,external_url,status,created_at)
           values ($1,$2,$3,'approved', now() + $4 * interval '1 second')`, [made.id, v.version, v.url, i]);
     }
+    if (p.video) await db.query("update products set video_url=$3 where slug=$1 and owner_id=$2 and coalesce(video_url,'')=''", [slug, owner.id, p.video]);
     await db.query("commit");
     if (!p.logo) continue;
     const row = (await db.query("select id from products where slug=$1 and owner_id=$2 and icon_id is null", [slug, owner.id])).rows[0];

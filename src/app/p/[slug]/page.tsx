@@ -47,7 +47,8 @@ export default async function Product({ params, searchParams }: Props) {
   const latest = versions.find((v) => (v.status === "approved" || !live) && (v.sha256 || v.external_url));
   const yt = youtube(p.video_url);
   const source = /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(latest?.external_url ?? "");
-  const verb = source ? "Source code" : p.category === "books" ? "Read / Download" : p.category === "games" && latest ? "Download game" : "Download";
+  const file = latest?.external_url?.match(/\.(apk|exe)$/i)?.[1].toLowerCase();
+  const verb = file ? `Download for ${file === "apk" ? "Android" : "Windows"}` : source ? "Source code" : p.category === "books" ? "Read / Download" : p.category === "games" && latest ? "Download game" : "Download";
   const hidden = <input type="hidden" name="product" value={p.id} />;
   const ext = { target: "_blank", rel: "noopener noreferrer nofollow ugc" };
   const { published } = await searchParams;
@@ -68,7 +69,7 @@ export default async function Product({ params, searchParams }: Props) {
       </header>
       <p className="mt-4 text-lg">{p.summary}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {latest && <a className="btn" href={`/api/files/${latest.id}`} {...(latest.sha256 ? {} : ext)}>{verb}{latest.size ? ` · ${size(Number(latest.size))}` : ""}</a>}
+        {latest && <a className="btn" href={`/api/files/${latest.id}`} {...(latest.sha256 || file ? {} : ext)}>{verb}{latest.size ? ` · ${size(Number(latest.size))}` : ""}</a>}
         {p.website_url && <a className="btn" href={p.website_url} {...ext}>{p.category === "games" ? "Play" : "Visit Website"}</a>}
         {p.demo_url && <a className="btn-ghost" href={p.demo_url} {...ext}>Demo</a>}
         {p.video_url && <a className="btn-ghost" href={yt ? "#video" : p.video_url} {...(yt ? {} : ext)}>Watch Now</a>}
@@ -77,6 +78,7 @@ export default async function Product({ params, searchParams }: Props) {
         <ShareButton title={p.name} />
         {owner && <Link href={`/edit/${p.id}`} className="btn-ghost">Edit</Link>}
       </div>
+      {file === "apk" && <p className="mt-2 text-sm text-mute">After it downloads, open the file and tap Install. Android may ask you to allow installs from your browser.</p>}
 
       {shots.length > 0 && <div className="mt-6 flex snap-x gap-3 overflow-x-auto pb-2">{shots.map((s, i) => <a key={s.upload_id} href={`/media/${s.upload_id}`} className="shrink-0 snap-start"><img src={`/media/${s.upload_id}`} alt={`${p.name} screenshot ${i + 1}`} className="h-64 rounded-2xl border border-line sm:h-80" /></a>)}</div>}
       {yt && <iframe id="video" className="mt-6 aspect-video w-full rounded-2xl" src={`https://www.youtube-nocookie.com/embed/${yt}`} title={`${p.name} video`} allow="encrypted-media; picture-in-picture" allowFullScreen />}
