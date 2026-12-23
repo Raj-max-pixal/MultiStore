@@ -1,6 +1,6 @@
 // One-time import of the owner's GitHub projects. Runs only while IMPORT_PROFILE_EMAIL is set;
 // remove the variable afterwards so deleted listings don't come back.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -20,6 +20,41 @@ async function store(key, bytes, type) {
   const s3 = new S3Client({ region: e.S3_REGION, endpoint: e.S3_ENDPOINT, forcePathStyle: true,
     credentials: { accessKeyId: e.S3_ACCESS_KEY_ID, secretAccessKey: e.S3_SECRET_ACCESS_KEY } });
   await s3.send(new PutObjectCommand({ Bucket: e.S3_BUCKET, Key: key, Body: bytes, ContentType: type }));
+}
+
+async function upload(db, userId, filename, bytes, type) {
+  const id = randomUUID(), key = `image/${id}`;
+  await store(key, bytes, type);
+  await db.query(`insert into uploads (id,user_id,kind,storage_key,filename,size,content_type,sha256,ready)
+    values ($1,$2,'image',$3,$4,$5,$6,$7,true)`, [id, userId, key, filename, bytes.length, type, createHash("sha256").update(bytes).digest("hex")]);
+  return id;
+}
+
+// Icons and screenshots shipped in scripts/media/<slug>/. Only fills what a listing is missing.
+async function addMedia(db, userId) {
+  const featured = ["maxie", "rebound", "greyveyard", "lumi", "firewatchai", "clearweather"];
+  const rows = (await db.query(`select id,slug,category,icon_id,thumbnail_id,
+    exists(select 1 from product_media m where m.product_id=products.id) has_shots from products where owner_id=$1`, [userId])).rows;
+  let images = 0;
+  for (const p of rows) {
+    const file = (name) => new URL(`./media/${p.slug}/${name}`, import.meta.url);
+    const add = async (name) => { images++; return upload(db, userId, `${p.slug}-${name}`, readFileSync(file(name)), "image/jpeg"); };
+    try {
+      if (!p.icon_id && existsSync(file("icon.jpg"))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add("icon.jpg")]);
+      if (!p.has_shots) {
+        for (let i = 1; existsSync(file(`${i}.jpg`)); i++) {
+          const id = await add(`${i}.jpg`);
+          await db.query("insert into product_media (product_id,upload_id,position) values ($1,$2,$3)", [p.id, id, i]);
+          if (i === 1 && !p.thumbnail_id) await db.query("update products set thumbnail_id=$2 where id=$1", [p.id, id]);
+        }
+      }
+      if (p.category === "videos") await db.query("update products set thumbnail_id=icon_id where id=$1 and thumbnail_id is null", [p.id]);
+      if (featured.includes(p.slug)) await db.query("update products set featured=true where id=$1", [p.id]);
+    } catch (err) {
+      console.error("Images skipped for", p.slug, err.message);
+    }
+  }
+  console.log(`Images added: ${images}.`);
 }
 
 async function run(db) {
@@ -53,16 +88,14 @@ async function run(db) {
       const hex = bytes.subarray(0, 4).toString("hex");
       const type = types[hex] ?? types[hex.slice(0, 6)];
       if (!type || bytes.length > 5 * 1024 * 1024) throw new Error("not a usable image");
-      const id = randomUUID(), key = `image/${id}`;
-      await store(key, bytes, type);
-      await db.query(`insert into uploads (id,user_id,kind,storage_key,filename,size,content_type,sha256,ready)
-        values ($1,$2,'image',$3,$4,$5,$6,$7,true)`, [id, owner.id, key, `${slug}-logo`, bytes.length, type, createHash("sha256").update(bytes).digest("hex")]);
+      const id = await upload(db, owner.id, `${slug}-logo`, bytes, type);
       await db.query("update products set icon_id=$2 where id=$1", [row.id, id]);
       logos++;
     } catch (err) {
       console.error("Logo skipped for", p.name, err.message);
     }
   }
+  await addMedia(db, owner.id);
   console.log(`Import done: ${added} products added, ${logos} logos added.`);
 }
 

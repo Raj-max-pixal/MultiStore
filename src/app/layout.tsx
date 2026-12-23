@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { default: "MultiStore — Everything Digital. One Marketplace.", template: "%s · MultiStore" },
   description: "Discover apps, games, websites, books and more. Publish your creations for free.",
 };
-export const viewport: Viewport = { themeColor: "#3d35d6" };
+export const viewport: Viewport = { themeColor: "#01875f" };
 export const dynamic = "force-dynamic";
 
 export default async function Root({ children }: { children: React.ReactNode }) {
@@ -18,7 +18,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const unread = me ? (await one<{ n: number }>("select count(*)::int n from notifications where user_id=$1 and not read", [me.id]))!.n : 0;
   const nav = [["/", "Home"], ["/explore", "Explore"], ["/explore?category=apps", "Apps"], ["/explore?category=games", "Games"],
     ["/explore?category=websites", "Websites"], ["/explore?category=books", "Books"], ["/explore?category=videos", "Videos"]];
-  const tabs = [["/", "home", "Home"], ["/explore", "search", "Explore"], ["/publish", "plus", "Publish"], ["/library", "heart", "Library"], [me ? "/settings" : "/login", "user", me ? "You" : "Sign in"]];
+  const tabs = [["/", "home", "Home"], ["/explore?category=games", "games", "Games"], ["/explore?category=apps", "apps", "Apps"], ["/library", "heart", "Library"], [me ? "/settings" : "/login", "user", me ? "You" : "Sign in"]];
   return (
     <html lang="en">
       <body className="pb-20 md:pb-0">
@@ -26,7 +26,8 @@ export default async function Root({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
             <Link href="/" className="font-display text-xl font-bold">Multi<span className="text-brand">Store</span></Link>
             <nav className="hidden gap-4 text-sm text-mute lg:flex">{nav.map(([h, l]) => <Link key={l} href={h} className="hover:text-ink">{l}</Link>)}</nav>
-            <form action="/explore" role="search" className="ml-auto min-w-0 flex-1 md:max-w-56"><input name="q" aria-label="Search" placeholder="Search…" className="input !py-1.5" /></form>
+            <form action="/explore" role="search" className="ml-auto min-w-0 flex-1 md:max-w-96"><input name="q" aria-label="Search" placeholder="Search…" className="input !rounded-full !bg-line/40 !py-1.5 !px-4" /></form>
+            <Link href="/publish" aria-label="Publish your product" className="md:hidden"><Glyph name="plus" className="size-6" /></Link>
             {me ? <>
               <Link href="/notifications" className="relative" aria-label={`Notifications, ${unread} unread`}><Glyph name="bell" className="size-6" />{unread > 0 && <span className="absolute -top-2 -right-2 rounded-full bg-brand px-1.5 text-[10px] font-bold text-on-brand">{unread > 99 ? "99+" : unread}</span>}</Link>
               <div className="hidden items-center gap-3 text-sm md:flex">

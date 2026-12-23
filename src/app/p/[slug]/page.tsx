@@ -7,7 +7,7 @@ import { one, q } from "@/lib/db";
 import { currentUser, visitorId } from "@/lib/auth";
 import { cards, SORTS } from "@/lib/queries";
 import { ActionForm, ShareButton } from "@/components/forms";
-import { Icon, Section, Verified } from "@/components/ui";
+import { Icon, Section, Verified, kind } from "@/components/ui";
 import { addComment, deleteComment, replyReview, reportProduct, saveReview, toggleBookmark, toggleFollow, toggleLike } from "@/app/actions/social";
 
 const load = cache(async (slug: string) => one<any>(
@@ -58,34 +58,40 @@ export default async function Product({ params, searchParams }: Props) {
       {published === "pending" && <p role="status" className="panel mb-4 border-brand">Submitted! It goes public after a moderator approves it.</p>}
       {published === "approved" && <p role="status" className="panel mb-4 border-brand"><Glyph name="check" /> Your product is live.</p>}
       {!live && <p className="panel mb-4">Status: <b>{p.status}</b>. Only you and moderators can see this page.{p.moderation_note && ` Note: ${p.moderation_note}`}</p>}
-      <header className="flex gap-4">
-        <Icon id={p.icon_id} name={p.name} className="size-20 sm:size-28" />
+      <header className="flex items-center gap-5">
+        <Icon id={p.icon_id} name={p.name} className="size-20 sm:size-32" />
         <div className="min-w-0">
-          <h1 className="text-3xl break-words sm:text-4xl">{p.name}</h1>
-          <p className="text-sm"><Link href={`/u/${p.handle}`} className="text-brand">{p.publisher}</Link> {p.verified && <Verified />} · {p.category_name}</p>
-          <p className="mt-1 text-sm text-mute">{stats.rating ? <><Glyph name="star" filled /> {stats.rating} ({reviews.length}) · </> : "No ratings yet · "}{stats.downloads} downloads · {stats.likes} likes</p>
-          <p className="mt-1">{p.verified ? <span className="chip"><Glyph name="verified" /> Verified publisher</span> : <span className="chip">Unverified publisher — download with care</span>}</p>
+          <h1 className="text-2xl break-words sm:text-4xl">{p.name}</h1>
+          <p className="font-medium"><Link href={`/u/${p.handle}`} className="text-brand">{p.publisher}</Link> {p.verified && <Verified />}</p>
+          <p className="text-xs text-mute">{p.verified ? "Verified publisher" : "Unverified publisher — download with care"}</p>
         </div>
       </header>
-      <p className="mt-4 text-lg">{p.summary}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {latest && <a className="btn" href={`/api/files/${latest.id}`} {...(latest.sha256 || file ? {} : ext)}>{verb}{latest.size ? ` · ${size(Number(latest.size))}` : ""}</a>}
-        {p.website_url && <a className="btn" href={p.website_url} {...ext}>{p.category === "games" ? "Play" : "Visit Website"}</a>}
+      <dl className="mt-5 flex divide-x divide-line text-center">
+        {[[stats.rating ? <>{stats.rating} <Glyph name="star" filled /></> : "New", stats.rating ? `${reviews.length} review${reviews.length === 1 ? "" : "s"}` : "No ratings"],
+          [stats.downloads, "Downloads"], [latest?.size ? size(Number(latest.size)) : <Glyph name={p.category} className="size-5" />, latest?.size ? "Size" : p.category_name], [stats.likes, "Likes"]]
+          .map(([value, label], i) => <div key={i} className="flex min-w-0 flex-1 flex-col-reverse px-2"><dt className="truncate text-xs text-mute">{label}</dt><dd className="text-sm font-semibold">{value}</dd></div>)}
+      </dl>
+      <div className="mt-5 grid gap-2 sm:flex">
+        {latest && !source && <a className="btn sm:min-w-64" href={`/api/files/${latest.id}`} {...(latest.sha256 || file ? {} : ext)}>{file === "apk" ? "Install" : verb}{latest.size ? ` · ${size(Number(latest.size))}` : ""}</a>}
+        {p.website_url && <a className={latest && !source ? "btn-ghost" : "btn sm:min-w-64"} href={p.website_url} {...ext}>{p.category === "games" ? "Play" : "Open"}</a>}
+        {latest && source && <a className={p.website_url ? "btn-ghost" : "btn sm:min-w-64"} href={`/api/files/${latest.id}`} {...ext}>{verb}</a>}
+      </div>
+      {file === "apk" && <p className="mt-2 text-sm text-mute">Android app: after it downloads, open the file and tap Install. Android may ask you to allow installs from your browser.</p>}
+      <div className="mt-3 flex flex-wrap gap-2">
         {p.demo_url && <a className="btn-ghost" href={p.demo_url} {...ext}>Demo</a>}
-        {p.video_url && <a className="btn-ghost" href={yt ? "#video" : p.video_url} {...(yt ? {} : ext)}>Watch Now</a>}
+        {p.video_url && <a className="btn-ghost" href={yt ? "#video" : p.video_url} {...(yt ? {} : ext)}>Watch video</a>}
         <form action={toggleLike}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.liked}><Glyph name="heart" filled={!!mine?.liked} /> {mine?.liked ? "Liked" : "Like"}</button></form>
         <form action={toggleBookmark}>{hidden}<button className="btn-ghost" aria-pressed={!!mine?.saved}><Glyph name="star" filled={!!mine?.saved} /> {mine?.saved ? "Saved" : "Save"}</button></form>
         <ShareButton title={p.name} />
         {owner && <Link href={`/edit/${p.id}`} className="btn-ghost">Edit</Link>}
       </div>
-      {file === "apk" && <p className="mt-2 text-sm text-mute">After it downloads, open the file and tap Install. Android may ask you to allow installs from your browser.</p>}
 
-      {shots.length > 0 && <div className="mt-6 flex snap-x gap-3 overflow-x-auto pb-2">{shots.map((s, i) => <a key={s.upload_id} href={`/media/${s.upload_id}`} className="shrink-0 snap-start"><img src={`/media/${s.upload_id}`} alt={`${p.name} screenshot ${i + 1}`} className="h-64 rounded-2xl border border-line sm:h-80" /></a>)}</div>}
+      {shots.length > 0 && <div className="rail mt-6">{shots.map((s, i) => <a key={s.upload_id} href={`/media/${s.upload_id}`}><img src={`/media/${s.upload_id}`} alt={`${p.name} screenshot ${i + 1}`} className="h-56 max-w-[85vw] rounded-2xl border border-line object-contain sm:h-80" /></a>)}</div>}
       {yt && <iframe id="video" className="mt-6 aspect-video w-full rounded-2xl" src={`https://www.youtube-nocookie.com/embed/${yt}`} title={`${p.name} video`} allow="encrypted-media; picture-in-picture" allowFullScreen />}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <section className="panel"><h2 className="mb-2 text-xl">About</h2><p className="break-words whitespace-pre-wrap">{p.description}</p>
+          <section className="panel"><h2 className="mb-2 text-xl">About this {kind(p.category).toLowerCase()}</h2><p className="break-words whitespace-pre-wrap">{p.description}</p>
             <p className="mt-3 flex flex-wrap gap-2">{p.tags.map((t: string) => <Link key={t} className="chip" href={`/explore?q=${encodeURIComponent(t)}`}>#{t}</Link>)}</p></section>
 
           <section className="panel"><h2 className="mb-3 text-xl">Ratings and reviews</h2>
