@@ -1,0 +1,397 @@
+[
+ {
+  "name": "Lumi",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Lumi",
+  "live": "https://lumi-max.vercel.app/",
+  "summary": "A student developer community for projects, dev clips, hackathons and teams.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Lumi"
+   }
+  ]
+ },
+ {
+  "name": "Maxie",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/Maxie",
+  "live": "https://maxie-download.vercel.app/",
+  "summary": "An AI-powered app with intelligent features and practical user interaction.",
+  "platforms": [
+   "Android",
+   "Windows",
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "0.1.0 Windows",
+    "url": "https://github.com/Raj-max-pixal/Maxie/raw/main/website/downloads/maxie-setup-0.1.0.exe"
+   },
+   {
+    "version": "1.0.0 Android test",
+    "url": "https://github.com/Raj-max-pixal/Maxie/raw/main/website/downloads/maxie-android-test.apk"
+   }
+  ],
+  "logo": "https://github.com/Raj-max-pixal/Maxie/raw/main/assets/icon-512.png"
+ },
+ {
+  "name": "MultiMax AI Hub",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/multimax-ai-hub",
+  "live": "",
+  "summary": "An AI platform bringing multiple intelligent capabilities into one experience.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/multimax-ai-hub"
+   }
+  ],
+  "logo": "https://github.com/Raj-max-pixal/multimax-ai-hub/raw/main/frontend/public/logo.jpg"
+ },
+ {
+  "name": "MultiMax Food",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/multimax.food",
+  "live": "https://multimax-food.vercel.app/",
+  "summary": "A food app developed as part of the MultiMax project ecosystem.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/multimax.food"
+   }
+  ]
+ },
+ {
+  "name": "AnimeVerse",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/AnimeVerse-",
+  "live": "",
+  "summary": "An anime project designed around entertainment and content discovery.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/AnimeVerse-"
+   }
+  ]
+ },
+ {
+  "name": "Tempimax",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Tempimax",
+  "live": "",
+  "summary": "A simple temperature converter for Celsius, Fahrenheit and Kelvin.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Tempimax"
+   }
+  ]
+ },
+ {
+  "name": "Premium Calculator",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Premium-calculator",
+  "live": "",
+  "summary": "A polished calculator for a clean and practical calculation experience.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Premium-calculator"
+   }
+  ]
+ },
+ {
+  "name": "JanVoice AI",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/janvoice-ai",
+  "live": "https://janvoice-ai-gxcz.vercel.app/",
+  "summary": "An AI solution addressing a practical problem, built for PromptWars.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/janvoice-ai"
+   }
+  ]
+ },
+ {
+  "name": "EcoMind AI",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/ecomind-ai",
+  "live": "https://ecomind-ai-alpha.vercel.app/",
+  "summary": "AI applied to environmental challenges, built for PromptWars.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/ecomind-ai"
+   }
+  ]
+ },
+ {
+  "name": "StadiumMind AI",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/Stadiummind-AI",
+  "live": "",
+  "summary": "AI for smarter station experiences and automation. Live version coming.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Stadiummind-AI"
+   }
+  ]
+ },
+ {
+  "name": "StudyBuddy AI Queen",
+  "category": "education",
+  "repo": "https://github.com/Raj-max-pixal/studybuddy-ai-qwen",
+  "live": "https://studybuddy-ai-qwen.vercel.app/",
+  "summary": "An AI learning companion that makes studying more interactive and accessible.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/studybuddy-ai-qwen"
+   }
+  ]
+ },
+ {
+  "name": "MultiMax AI Growth Studio",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/multimax-ai-growth-studio",
+  "live": "https://multimax-ai-growth-studio.vercel.app/",
+  "summary": "An AI growth and productivity tool built during HackIndia.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/multimax-ai-growth-studio"
+   }
+  ]
+ },
+ {
+  "name": "CareerForge AI",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/CareerForge-AI",
+  "live": "https://careerforge-ai-2-wma7.onrender.com/",
+  "summary": "A career solution built for Agent League, Microsoft x Devpost.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/CareerForge-AI"
+   }
+  ]
+ },
+ {
+  "name": "Farmer App",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Farmer-App",
+  "live": "https://farmer-app-one.vercel.app/",
+  "summary": "Makes useful technology more accessible to farmers. Built for SIH 2026.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Farmer-App"
+   }
+  ]
+ },
+ {
+  "name": "HealthMate",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Healthmate",
+  "live": "https://healthmate-five.vercel.app/",
+  "summary": "Track health, symptoms, mental health resources and doctor consultations.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Healthmate"
+   }
+  ]
+ },
+ {
+  "name": "Rebound",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/Rebound",
+  "live": "https://rebound-max.vercel.app/",
+  "summary": "Digital wellbeing app to track habits, reduce screen fatigue and restore focus.",
+  "platforms": [
+   "Android",
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.1 Android test",
+    "url": "https://github.com/Raj-max-pixal/Rebound/raw/main/Rebound-v1.0.1.apk"
+   }
+  ],
+  "logo": "https://github.com/Raj-max-pixal/Rebound/raw/main/dist/rebound-logo.png"
+ },
+ {
+  "name": "FirewatchAI",
+  "category": "websites",
+  "repo": "https://github.com/Raj-max-pixal/firewatch-ai-nasa",
+  "live": "https://firewatch-ai-yud3.onrender.com/",
+  "summary": "Maps NASA MODIS and VIIRS fire hotspots with real-time anomaly alerts.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/firewatch-ai-nasa"
+   }
+  ],
+  "logo": "https://github.com/Raj-max-pixal/firewatch-ai-nasa/raw/main/public/firewatch-logo.png"
+ },
+ {
+  "name": "PromiseOS",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/PromiseOs",
+  "live": "https://promiseosnebius.vercel.app/",
+  "summary": "Local-first AI that pulls commitments out of text, with human approval.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/PromiseOs"
+   }
+  ]
+ },
+ {
+  "name": "Greyveyard",
+  "category": "software",
+  "repo": "https://github.com/Raj-max-pixal/Grayveyard",
+  "live": "https://project-graveyard-xi.vercel.app/",
+  "summary": "Rediscover abandoned repos, analyse blockers and ship your comeback.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Grayveyard"
+   }
+  ],
+  "logo": "https://github.com/Raj-max-pixal/Grayveyard/raw/main/src/assets/graveyard-emblem.png"
+ },
+ {
+  "name": "SaarthiVoice",
+  "category": "ai-tools",
+  "repo": "https://github.com/Raj-max-pixal/Saarthi-Voice",
+  "live": "https://saarthi-voice-max.vercel.app/",
+  "summary": "Real-time multilingual AI voice assistant with Hinglish and Tanglish support.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Saarthi-Voice"
+   }
+  ]
+ },
+ {
+  "name": "Study Notes Sharing",
+  "category": "education",
+  "repo": "https://github.com/Raj-max-pixal/study-notes-sharing",
+  "live": "",
+  "summary": "A collaborative platform to share and access study resources.",
+  "platforms": [],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/study-notes-sharing"
+   }
+  ]
+ },
+ {
+  "name": "Fitness Tracker",
+  "category": "apps",
+  "repo": "https://github.com/Raj-max-pixal/fitness-tracker",
+  "live": "https://fitness-tracker-maxmax.vercel.app/",
+  "summary": "Track activity and monitor fitness progress. A collaborative project.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/fitness-tracker"
+   }
+  ]
+ },
+ {
+  "name": "Accident Detector",
+  "category": "software",
+  "repo": "https://github.com/Raj-max-pixal/Accident-Detecter",
+  "live": "https://accident-detecter.vercel.app/",
+  "summary": "Real-time web interface for accident detection. A collaborative project.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/Accident-Detecter"
+   }
+  ]
+ },
+ {
+  "name": "David Dental Clinic",
+  "category": "websites",
+  "repo": "",
+  "live": "https://daviddental.netlify.app/",
+  "summary": "A website built for a dental clinic with an accessible online presence.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": []
+ },
+ {
+  "name": "Multimax",
+  "category": "websites",
+  "repo": "https://github.com/Raj-max-pixal/multimax",
+  "live": "https://multimax-xi.vercel.app/",
+  "summary": "MultiMax products, services, projects, innovations and technology vision.",
+  "platforms": [
+   "Web"
+  ],
+  "versions": [
+   {
+    "version": "1.0.0",
+    "url": "https://github.com/Raj-max-pixal/multimax"
+   }
+  ]
+ }
+]
