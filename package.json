@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "node scripts/setup-storage.mjs && next start",
+    "start": "node scripts/db-setup.mjs && node scripts/setup-storage.mjs && next start",
     "typecheck": "next typegen && tsc --noEmit",
     "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs",
     "make-admin": "node --env-file-if-exists=.env.local scripts/make-admin.mjs"

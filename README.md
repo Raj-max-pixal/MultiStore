@@ -24,7 +24,7 @@ npm run make-admin -- you@example.com   # after registering
 ```
 
 ## Deploy
-1. **Database:** create a PostgreSQL database (Neon or Supabase have free tiers). Run `npm run db:setup` with its `DATABASE_URL`.
+1. **Database:** create a PostgreSQL database (Neon or Supabase have free tiers). Run `npm start` applies the schema on every boot.
 2. **Files:** create a private S3-compatible bucket (Supabase Storage, Neon, Cloudflare R2). Set `STORAGE_DRIVER=s3` and the `S3_*` variables. Local storage is for development only.
 3. **Bucket CORS:** allow `PUT` and `GET` from your site's address, with all headers.
 4. **App:** import this repo into Vercel or Render, add the variables from `.env.example`, and set `SITE_URL` to the `https://` address (this also marks cookies secure).
