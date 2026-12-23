@@ -33,7 +33,7 @@ async function run(db) {
     const made = (await db.query(
       `insert into products (owner_id,slug,category,name,summary,description,platforms,developer,website_url,status,created_at)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'approved', now() - $10 * interval '1 second') on conflict (slug) do nothing returning id`,
-      [owner.id, slug, p.category, p.name, p.summary, description, p.platforms, owner.display_name, p.live, n])).rows[0];
+      [owner.id, slug, p.category, p.name, p.summary, description, p.platforms, owner.display_name, p.live || "", n])).rows[0];
     if (made) {
       added++;
       // The last version listed is the newest, which the Download button uses.
