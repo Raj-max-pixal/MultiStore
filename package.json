@@ -1,12 +1,13 @@
 {
   "name": "multistore",
   "version": "0.1.0",
+  "engines": { "node": ">=20.9" },
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/setup-storage.mjs && next start",
     "typecheck": "next typegen && tsc --noEmit",
     "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs",
     "make-admin": "node --env-file-if-exists=.env.local scripts/make-admin.mjs"
