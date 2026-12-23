@@ -41,9 +41,10 @@ async function addMedia(db, userId) {
     const file = (name) => new URL(`./media/${p.slug}/${name}`, import.meta.url);
     const add = async (name, as = name) => { images++; return upload(db, userId, `${p.slug}-${as}`, readFileSync(file(name)), "image/jpeg"); };
     try {
-      // icon2.jpg is a redrawn icon: it replaces only our own generated one, never a project's logo or a hand upload.
-      const next = existsSync(file("icon2.jpg")) ? "icon2.jpg" : "icon.jpg";
-      const stale = next === "icon2.jpg" && [`${p.slug}-icon.jpg`, `${p.slug}-brand.jpg`].includes(p.icon_file);
+      // Later numbers are newer artwork. They replace only our own generated icons, never a project's logo or a hand upload.
+      const next = ["icon3.jpg", "icon2.jpg", "icon.jpg"].find((name) => existsSync(file(name))) ?? "icon.jpg";
+      const stale = next !== "icon.jpg" && ["icon.jpg", "brand.jpg", "icon2.jpg"]
+        .some((old) => old !== next && p.icon_file === `${p.slug}-${old}`);
       if ((!p.icon_id || stale) && existsSync(file(next))) await db.query("update products set icon_id=$2 where id=$1", [p.id, await add(next)]);
       if (!p.has_shots) {
         for (let i = 1; existsSync(file(`${i}.jpg`)); i++) {
