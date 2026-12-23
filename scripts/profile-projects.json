@@ -57,7 +57,6 @@
   "name": "MultiMax Food",
   "category": "apps",
   "repo": "https://github.com/Raj-max-pixal/multimax.food",
-  "live": "https://multimax-food.vercel.app/",
   "summary": "A food app developed as part of the MultiMax project ecosystem.",
   "platforms": [
    "Web"
@@ -131,7 +130,6 @@
   "name": "EcoMind AI",
   "category": "ai-tools",
   "repo": "https://github.com/Raj-max-pixal/ecomind-ai",
-  "live": "https://ecomind-ai-alpha.vercel.app/",
   "summary": "AI applied to environmental challenges, built for PromptWars.",
   "platforms": [
    "Web"
@@ -339,7 +337,6 @@
   "name": "Fitness Tracker",
   "category": "apps",
   "repo": "https://github.com/Raj-max-pixal/fitness-tracker",
-  "live": "https://fitness-tracker-maxmax.vercel.app/",
   "summary": "Track activity and monitor fitness progress. A collaborative project.",
   "platforms": [
    "Web"
@@ -355,7 +352,6 @@
   "name": "Accident Detector",
   "category": "software",
   "repo": "https://github.com/Raj-max-pixal/Accident-Detecter",
-  "live": "https://accident-detecter.vercel.app/",
   "summary": "Real-time web interface for accident detection. A collaborative project.",
   "platforms": [
    "Web"
