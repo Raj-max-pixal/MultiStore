@@ -141,3 +141,4 @@ create table if not exists moderation_logs (
   admin_id uuid references users on delete set null,
   action text not null, target text not null, note text not null default '',
   created_at timestamptz not null default now());
+alter table users add column if not exists google_sub text unique;

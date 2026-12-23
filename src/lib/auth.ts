@@ -17,6 +17,7 @@ export async function hashPassword(pw: string) {
 }
 export async function checkPassword(pw: string, stored: string) {
   const [salt, key] = stored.split(":");
+  if (!key) return false; // Google-only account
   return timingSafeEqual(await derive(pw, Buffer.from(salt, "hex")), Buffer.from(key, "hex"));
 }
 export async function startSession(userId: string) {

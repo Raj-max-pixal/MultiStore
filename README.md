@@ -32,6 +32,9 @@ npm run make-admin -- you@example.com   # after registering
 
 Free tiers have their own limits; check them before inviting many users.
 
+## Google sign-in (optional)
+Create a Web OAuth client in Google Cloud with redirect URI `SITE_URL/api/auth/google/callback`, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. The button appears once both are set. When Google sign-in matches an existing email account, that account's password and sessions are removed, because email sign-up does not verify addresses.
+
 ## Settings
 | Variable | Default | Meaning |
 |---|---|---|
